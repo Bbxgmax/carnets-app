@@ -128,6 +128,8 @@ textarea{min-height:90px;resize:vertical}
 .ck{display:flex!important;align-items:center;gap:8px;grid-template-columns:none}
 .ck input{width:auto}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;font-size:14px;z-index:9}
+#toast.act{pointer-events:auto}
+#toast button{margin-left:12px;border:0;background:none;color:#ffb3a1;font:700 14px system-ui;min-height:36px;cursor:pointer}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .warn{background:light-dark(#fff1ec,#3a1f18);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .empty{text-align:center;padding:40px 10px}
@@ -182,7 +184,7 @@ const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>iso(new Date());
 const addDays=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return iso(d)};
 const fr=s=>{if(!s)return"";const[y,m,d]=s.slice(0,10).split("-");return `${d}/${m}`};
-const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)};
+const toast=(m,undo)=>{const t=$("toast");t.textContent=m;t.classList.toggle("act",!!undo);if(undo){const b=document.createElement("button");b.textContent="Annuler";b.onclick=()=>{t.classList.remove("on","act");undo()};t.append(b)}t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on","act"),undo?8000:2600)};
 const b64e=s=>{const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 const uid=t=>(t||"n").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,20)+"-"+Math.random().toString(36).slice(2,6);
@@ -261,7 +263,7 @@ function rAccueil(){
   if(nx.length)h+=`<div class="box"><h3>Prochaines notions prévues</h3>${nx.map(x=>`<div class="rv"><div><b>${esc(x.n.t)}</b><br><span class="small">${esc(x.m.nom)} · le ${fr(x.n.plan)}</span></div></div>`).join("")}</div>`;
   if(v)h+=`<div class="sum">${K.map(s=>`<button data-f="${s}"><b style="color:${ST[s].c}">${v.projets.filter(p=>p.etat==s).length}</b><span>${ST[s].l}</span></button>`).join("")}</div>`;
   el.innerHTML=h;
-  el.querySelectorAll("[data-due]").forEach(b=>b.onclick=()=>{const x=due[+b.dataset.due];(x.n.faits=x.n.faits||[]).push(x.d);touch("l1");render();toast("Rappel fait")});
+  el.querySelectorAll("[data-due]").forEach(b=>b.onclick=()=>{const x=due[+b.dataset.due];const id=x.n.id,mid=x.m.id;(x.n.faits=x.n.faits||[]).push(x.d);touch("l1");render();toast("Rappel fait",()=>{const n=allMats().find(m=>m.id===mid)?.notions.find(n=>n.id===id);if(!n)return;n.faits=(n.faits||[]).filter(d=>d!==x.d);if(!n.faits.length)delete n.faits;touch("l1");render();toast("Rappel remis")})});
   el.querySelectorAll(".sum button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;go("projets")});
 }
 
