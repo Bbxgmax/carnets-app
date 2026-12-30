@@ -104,7 +104,7 @@ ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
 .nt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
 .pill{border:0;border-radius:999px;min-width:62px;min-height:32px;padding:4px 10px;font:700 12px system-ui;cursor:pointer;color:#fff;transition:transform .15s}
 .pill:active{transform:scale(.92)}
-.p0{background:#8a9499}.p1{background:#c08a2b}.p2{background:#2a8a6f}
+.p0{background:#5f6b70}.p1{background:#8a6212}.p2{background:#1f7058}
 .nt .t{cursor:pointer}
 .nt .m{font-size:13px;color:var(--mute)}
 .nt .e{font-size:13px;color:var(--acc)}
@@ -123,7 +123,7 @@ textarea{min-height:90px;resize:vertical}
 .raw{min-height:50vh;font:13px ui-monospace,monospace}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;padding:8px 16px;font:600 15px system-ui;cursor:pointer}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#2a0d05}
 .btn.del{color:var(--acc);margin-right:auto}
 .ck{display:flex!important;align-items:center;gap:8px;grid-template-columns:none}
 .ck input{width:auto}
@@ -133,6 +133,68 @@ textarea{min-height:90px;resize:vertical}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .warn{background:light-dark(#fff1ec,#3a1f18);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .empty{text-align:center;padding:40px 10px}
+/* Accueil */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}
+.duo .box{margin-top:0}
+.go{background:linear-gradient(135deg,var(--sup),light-dark(#1d5657,#3f9f98));color:light-dark(#fff,#06201f);border:0;border-radius:16px;padding:18px;text-align:left;font:inherit;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;transition:transform .2s;width:100%}
+.go:hover{transform:translateY(-2px)}.go:active{transform:scale(.98)}
+.go b{font-size:20px;line-height:1.2}.go span{font-size:14px;grid-column:1}
+.go i{grid-area:1/2/3/3;width:52px;height:52px;border-radius:50%;background:light-dark(#fff,#06201f);display:grid;place-items:center}
+.go svg{width:24px;height:24px;fill:light-dark(#1d5657,#6fd1c9);margin-left:3px}
+.heat{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:8px 0}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--line);animation:pop .3s ease both}
+.heat i.on{background:var(--sup)}.heat i.td{outline:2px solid var(--acc);outline-offset:1px}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.nxl{list-style:none;padding:0;margin:0}.nxl li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);margin:0}.nxl li:first-child{border-top:0}
+.nxl b{flex:none;width:3.2em;color:var(--plan)}
+/* Matières */
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:10px}
+.mt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;font:inherit;color:inherit;cursor:pointer;text-align:center;display:grid;justify-items:center;gap:4px;transition:transform .2s;animation:in .4s ease both}
+.mt:hover{transform:translateY(-3px)}.mt:active{transform:scale(.97)}
+.mt svg{width:84px;height:84px}.mt circle{fill:none;stroke-width:9;transform:rotate(-90deg);transform-origin:50% 50%}
+.mt .c0{stroke:var(--line)}.mt .c1{stroke:var(--wait)}.mt .c2{stroke:var(--ok)}
+.mt text{font:700 24px system-ui;fill:var(--ink);text-anchor:middle}
+.mt b{line-height:1.2}.mt span{font-size:13px;color:var(--mute)}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:0 0 10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+/* Fenêtres plein écran */
+dialog.sheet{width:min(760px,100vw);max-width:100vw;height:min(92dvh,900px);max-height:none;overflow:hidden}
+dialog.sheet[open]{display:flex;flex-direction:column;animation:up .3s ease both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:center;gap:8px;padding:12px 8px 8px 18px;border-bottom:1px solid var(--line)}.sh h3{flex:1;margin:0;font-size:20px}
+.sb{flex:1;overflow-y:auto;padding:14px 18px 24px}
+@media(max-width:700px){dialog.sheet{width:100vw;height:100dvh;border-radius:0;margin:0}.sh{padding-top:max(12px,env(safe-area-inset-top))}}
+.dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%}
+.r0{background:var(--acc)}.r1{background:var(--wait)}.r2{background:var(--ok)}
+/* Révision */
+.pr{display:flex;gap:5px;padding:0 18px}.pr i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}.pr i.cu{background:var(--ink)}.pr i.r0{background:var(--acc)}.pr i.r1{background:var(--wait)}.pr i.r2{background:var(--ok)}
+.scene{flex:1;min-height:0;padding:16px 18px;perspective:1400px;display:flex}
+.fl{flex:1;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1);max-width:560px;margin:auto;height:min(100%,460px)}
+.fl.bk{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;border-radius:22px;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.fc>*{flex:none}
+.fc.a{background:var(--deep);color:#eef3f1;justify-content:center;text-align:center;border:0;font:inherit;cursor:pointer;width:100%}
+.fc.a b{font-size:clamp(24px,6vw,32px);line-height:1.15}.fc.a small{color:#9fbfc0;font-size:15px}
+.fc.b{background:var(--soft);border:1px solid var(--line);transform:rotateY(180deg)}
+.fc.b h3{font-size:20px}.fc.b p{margin:0}.pg2{border-radius:12px;padding:10px 12px;background:var(--card);border:1px solid var(--line)}
+.pg2 b{display:block;font-size:13px;color:var(--mute)}
+.rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 18px max(18px,env(safe-area-inset-bottom))}
+.rt button{border:0;border-radius:14px;min-height:62px;font:700 16px system-ui;cursor:pointer;color:#fff;transition:transform .15s}.rt button:active{transform:scale(.95)}
+.rt small{display:block;font-weight:500;font-size:13px}
+.rt .x0{background:#b8412a}.rt .x1{background:#8a6212}.rt .x2{background:#1f7058}.rt .see{grid-column:1/-1;background:var(--acc);color:#2a0d05}
+.fin{text-align:center}.fin .big{font:700 56px/1 system-ui;margin:10px 0 4px;animation:pop .5s ease both}
+.fin .nt,.fin .box{text-align:left}
+/* Simulateur */
+.sim output{font:700 clamp(48px,14vw,72px)/1 system-ui;display:block;transition:color .3s}
+.sim .ok2{color:var(--ok)}.sim .ko{color:var(--acc)}
+.sl{display:grid;gap:2px;margin-top:12px}.sl div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+input[type=range]{padding:0;border:0;background:none;height:36px;appearance:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-shadow:0 1px 4px #0005}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-shadow:0 1px 4px #0005}
+.steps .st{min-width:104px;overflow-wrap:break-word}
+.hist{font-size:14px;color:var(--mute);margin:8px 0 0;padding-left:18px}
+.sr{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;padding:10px 4px;cursor:pointer;min-height:48px}.sr small{display:block;color:var(--mute)}
+.cf{position:fixed;left:50%;top:45%;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:20}
+@media(min-width:900px){.heat{max-width:420px}}
 @media(min-width:900px){header{order:-2}nav{order:-1;border-top:0;border-bottom:1px solid var(--line);justify-content:center}nav button{flex:0 1 150px;flex-direction:row;gap:8px;font-size:14px}nav button[aria-selected=true]::before{top:auto;bottom:0;border-radius:3px 3px 0 0}#toast{bottom:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
@@ -140,6 +202,7 @@ textarea{min-height:90px;resize:vertical}
 <body>
 <header>
 <h1>Carnets</h1><small id="maj"></small>
+<button class="ib" id="srBtn" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 <button class="ib" id="syncBtn" aria-label="Synchroniser"><span class="dot" id="dot"></span></button>
 <button class="ib" id="cfgBtn" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
@@ -170,6 +233,9 @@ textarea{min-height:90px;resize:vertical}
 <button role="tab" data-t="jalons" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jalons</button>
 </nav>
 
+<dialog id="matD" class="sheet" aria-label="Matière"></dialog>
+<dialog id="revD" class="sheet" aria-label="Révision"></dialog>
+<dialog id="srD" class="sheet" aria-label="Recherche"></dialog>
 <dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
 <div id="toast" role="status"></div>
 <input type="file" id="fileIn" accept=".json,application/json" multiple hidden>
@@ -184,7 +250,12 @@ const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>iso(new Date());
 const addDays=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return iso(d)};
 const fr=s=>{if(!s)return"";const[y,m,d]=s.slice(0,10).split("-");return `${d}/${m}`};
-const toast=(m,undo)=>{const t=$("toast");t.textContent=m;t.classList.toggle("act",!!undo);if(undo){const b=document.createElement("button");b.textContent="Annuler";b.onclick=()=>{t.classList.remove("on","act");undo()};t.append(b)}t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on","act"),undo?8000:2600)};
+const topD=()=>[...document.querySelectorAll("dialog[open]")].pop();
+const busy=()=>!!topD();
+/* Le message se place dans la fenêtre ouverte, sinon il serait caché derrière elle. */
+const toast=(m,undo)=>{const t=$("toast");const top=$("dlg").open?$("dlg"):topD();(top||document.body).append(t);t.textContent=m;t.classList.toggle("act",!!undo);if(undo){const b=document.createElement("button");b.type="button";b.textContent="Annuler";b.onclick=()=>{t.classList.remove("on","act");undo()};t.append(b)}t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on","act"),undo?8000:2600)};
+const calme=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function confetti(){if(calme())return;const h=topD()||document.body;for(let i=0;i<26;i++){const e=document.createElement("i");e.className="cf";e.style.background=["#ff6b4a","#6fd1c9","#d9c48c","#9fb2ec"][i%4];h.append(e);const a=Math.random()*6.28,r=90+Math.random()*170;e.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-60}px) rotate(${r}deg)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*r*1.2}px,${Math.sin(a)*r+190}px) rotate(${r*3}deg)`,opacity:0}],{duration:1300,easing:"ease-out"}).onfinish=()=>e.remove()}}
 const b64e=s=>{const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(r)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 const uid=t=>(t||"n").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,20)+"-"+Math.random().toString(36).slice(2,6);
@@ -193,39 +264,71 @@ const uid=t=>(t||"n").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").
 const KEY="carnets.v2";
 const FILES={l1:"data/etudes.json",vie:"data/vie.json"};
 const years=()=>st.l1?.annees||[];
-const curYear=()=>years().find(a=>a.id===st.l1.annee_courante)||years()[years().length-1];
+const curYear=()=>years().find(a=>a.id===st.annee)||years().find(a=>a.id===st.l1.annee_courante)||years()[years().length-1];
 const allMats=()=>years().flatMap(a=>a.matieres);
 let st=JSON.parse(localStorage.getItem(KEY)||"null")||{l1:null,vie:null,sha:{},dirty:{},cfg:{owner:"",repo:"carnets",branch:"main",token:""}};
+st.base=st.base||{};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
-const touch=k=>{st[k].maj=today();st.dirty[k]=true;save();dotUpd();clearTimeout(touch.h);touch.h=setTimeout(()=>sync(true),1500)};
+const rev={l1:0,vie:0}; // compte les modifs, pour ne rien perdre pendant un envoi
+const touch=k=>{rev[k]++;st[k].maj=today();st.dirty[k]=true;save();dotUpd();clearTimeout(touch.h);touch.h=setTimeout(()=>sync(true),1500)};
+
+/* ---------- Fusion à trois : dernière version commune, la mienne, celle du dépôt ---------- */
+const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(q=>[q,v[q]])):v);
+const same=(a,b)=>canon(a)===canon(b);
+const cle=x=>x&&typeof x==="object"?String(x.id??x.nom??x.q??x.exo??canon(x)):canon(x);
+class Conflit extends Error{}
+function fusion(b,m,t,k){
+  if(same(m,t)||same(t,b))return m;
+  if(same(m,b))return t;
+  if(k==="maj")return m>t?m:t;
+  if(Array.isArray(m)&&Array.isArray(t)){
+    const idx=a=>{const r=new Map();for(const x of a||[]){const c=cle(x);if(r.has(c)&&!same(r.get(c),x))throw new Conflit();r.set(c,x)}return r};
+    const B=idx(b),M=idx(m),T=idx(t),out=[];
+    for(const [c,x] of T){if(M.has(c))out.push([c,fusion(B.get(c),M.get(c),x)]);else if(!B.has(c))out.push([c,x]);else if(!same(B.get(c),x))throw new Conflit()}
+    let prev=null;for(const [c,x] of M){if(!T.has(c)){if(!B.has(c)){const i=out.findIndex(o=>o[0]===prev);out.splice(prev===null?0:i<0?out.length:i+1,0,[c,x])}else if(!same(B.get(c),x))throw new Conflit()}prev=c}
+    return out.map(o=>o[1]);
+  }
+  const ob=x=>x&&typeof x==="object"&&!Array.isArray(x);
+  if(ob(m)&&ob(t)){const o={};for(const q of new Set([...Object.keys(t),...Object.keys(m)])){const v=fusion(ob(b)?b[q]:undefined,m[q],t[q],q);if(v!==undefined)o[q]=v}return o}
+  throw new Conflit();
+}
 
 /* ---------- Synchro GitHub (API REST, fichiers JSON) ---------- */
 const gh=async(path,opt={})=>{const c=st.cfg;const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path}`+(opt.method?"":`?ref=${encodeURIComponent(c.branch)}`),{...opt,cache:"no-store",headers:{Authorization:`Bearer ${c.token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});if(!r.ok){const e=new Error(r.status+" "+(await r.text()).slice(0,140));e.status=r.status;throw e}return r.json()};
 const ghOk=()=>st.cfg.owner&&st.cfg.repo&&st.cfg.token;
-let syncing=false,conflict=null;
-async function pull(k){const j=await gh(FILES[k]);st[k]=JSON.parse(b64d(j.content));st.sha[k]=j.sha;st.dirty[k]=false}
-async function push(k){const body={message:`Carnets : ${k} (${today()}, appli)`,content:b64e(JSON.stringify(st[k],null,1)+"\n"),branch:st.cfg.branch};if(st.sha[k])body.sha=st.sha[k];const j=await gh(FILES[k],{method:"PUT",body:JSON.stringify(body)});st.sha[k]=j.content.sha;st.dirty[k]=false}
+let syncing=false,encore=false,conflict=null,jeton=false;
+const prendre=(k,j)=>{const txt=b64d(j.content);st[k]=JSON.parse(txt);st.sha[k]=j.sha;st.base[k]=txt;st.dirty[k]=false};
+async function pull(k){const j=await gh(FILES[k]);if(st.dirty[k]||busy()||(j.sha===st.sha[k]&&st.base[k]))return false;prendre(k,j);return true}
+async function push(k){const v=rev[k],txt=JSON.stringify(st[k],null,1)+"\n";const body={message:`Carnets : ${k==="l1"?"études":"vie"} (${today()}, appli)`,content:b64e(txt),branch:st.cfg.branch};if(st.sha[k])body.sha=st.sha[k];const j=await gh(FILES[k],{method:"PUT",body:JSON.stringify(body)});st.sha[k]=j.content.sha;st.base[k]=txt;if(rev[k]===v)st.dirty[k]=false;save()}
+/* Le fichier a changé ailleurs : on fusionne, et on ne demande que si la même ligne a changé des deux côtés. */
+async function envoyer(k){
+  try{await push(k);return false}catch(e){if(e.status!==409&&e.status!==422)throw e}
+  if(busy())return false;
+  const j=await gh(FILES[k]);if(busy())return false;
+  const txt=b64d(j.content);
+  try{if(!st.base[k])throw new Conflit();st[k]=fusion(JSON.parse(st.base[k]),st[k],JSON.parse(txt))}catch(e){if(e instanceof Conflit)conflict=k;throw e}
+  st.sha[k]=j.sha;st.base[k]=txt;save();await push(k);return true;
+}
 async function sync(quiet){
   if(!ghOk()){if(!quiet)openCfg();return}
-  if(syncing)return;syncing=true;dotUpd();
+  if(syncing){encore=true;return}
+  if(conflict){if(!quiet)go("accueil");return}
+  syncing=true;encore=false;dotUpd();let neuf=false,bon=false;
   try{
     for(const k of ["l1","vie"]){
-      if(st.dirty[k]&&st[k]){
-        try{await push(k)}catch(e){
-          if(e.status===409||e.status===422||(e.status===404&&st.sha[k])){conflict=k;throw new Error("conflit")}
-          if(e.status===404){delete st.sha[k];await push(k)}else throw e}
-      }else{
-        try{await pull(k)}catch(e){if(e.status===404&&st[k]){st.dirty[k]=true;await push(k)}else if(e.status!==404)throw e}
-      }
+      if(st.dirty[k]&&st[k])neuf=await envoyer(k)||neuf;
+      else try{neuf=await pull(k)||neuf}catch(e){if(e.status===404&&st[k]&&!st.sha[k])await push(k);else throw e}
     }
-    save();render();if(!quiet)toast("Synchronisé avec GitHub");
+    bon=true;if(jeton){jeton=false;neuf=true}save();if(!quiet)toast("Synchronisé avec GitHub");
   }catch(e){
-    if(e.message==="conflit")render();
+    save();
+    if(e instanceof Conflit)neuf=true;
+    else if(e.status===401||e.status===403){if(!jeton){jeton=true;neuf=true}if(!quiet)toast("GitHub refuse le jeton : il a peut-être expiré")}
     else if(!quiet)toast(navigator.onLine?"Erreur de synchro : "+e.message:"Hors ligne : modifs gardées sur l'appareil");
-  }finally{syncing=false;dotUpd()}
+  }finally{syncing=false;if(neuf&&!busy())render();dotUpd();if(bon&&(encore||(!busy()&&(st.dirty.l1||st.dirty.vie))))setTimeout(()=>sync(true),1500)}
 }
-async function resolve(mine){const k=conflict;conflict=null;try{const j=await gh(FILES[k]);if(mine){st.sha[k]=j.sha;await push(k)}else{st[k]=JSON.parse(b64d(j.content));st.sha[k]=j.sha;st.dirty[k]=false}save();render();toast(mine?"Ta version a été envoyée":"Version du cloud reprise")}catch(e){toast("Erreur : "+e.message)}}
-function dotUpd(){const d=$("dot");d.className="dot"+(st.dirty.l1||st.dirty.vie?" dirty":"")+(!ghOk()||!navigator.onLine?" off":"");$("syncBtn").title=syncing?"Synchro…":st.dirty.l1||st.dirty.vie?"Modifs pas encore envoyées":"À jour"}
+async function resolve(mine){const k=conflict;try{const j=await gh(FILES[k]);if(mine){st.sha[k]=j.sha;await push(k)}else prendre(k,j);conflict=null;save();render();dotUpd();toast(mine?"Ta version a été envoyée":"Version du cloud reprise")}catch(e){toast("Erreur : "+e.message)}}
+function dotUpd(){const d=$("dot");d.className="dot"+(st.dirty.l1||st.dirty.vie||jeton?" dirty":"")+(!ghOk()||!navigator.onLine?" off":"");$("syncBtn").title=syncing?"Synchro…":st.dirty.l1||st.dirty.vie?"Modifs pas encore envoyées":"À jour"}
 
 /* ---------- Dialogue générique ---------- */
 function ask(title,fields,val={},opts={}){
@@ -237,8 +340,8 @@ function ask(title,fields,val={},opts={}){
       if(x.type==="check")return `<label class="ck"><input type="checkbox" name="${x.k}" ${v?"checked":""}>${esc(x.l)}</label>`;
       if(x.type==="html")return x.h;
       return `<label>${esc(x.l)}<input name="${x.k}" type="${x.type||"text"}" value="${esc(v)}" ${x.ph?`placeholder="${esc(x.ph)}"`:""} autocomplete="off"></label>`}).join("")+
-      `<div class="row">${opts.del?'<button class="btn del" value="del">Supprimer</button>':""}<button class="btn" value="cancel">Annuler</button><button class="btn pri" value="ok">${esc(opts.ok||"Enregistrer")}</button></div>`;
-    const d=$("dlg");
+      `<div class="row">${opts.del?'<button type="button" class="btn del" data-v="del">Supprimer</button>':""}<button type="button" class="btn" data-v="cancel">Annuler</button><button class="btn pri" value="ok">${esc(opts.ok||"Enregistrer")}</button></div>`;
+    const d=$("dlg");f.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>d.close(b.dataset.v));
     d.onclose=()=>{const r=d.returnValue;if(r==="ok"){const o={};fields.forEach(x=>{if(x.type==="html")return;const el=f.elements[x.k];o[x.k]=x.type==="check"?el.checked:el.value.trim()});res(o)}else res(r==="del"?"del":null)};
     d.returnValue="";d.showModal();
   });
@@ -247,60 +350,137 @@ function ask(title,fields,val={},opts={}){
 /* ---------- Accueil ---------- */
 const ST={cours:{l:"En cours",c:"var(--run)",n:3},prevu:{l:"Prévu",c:"var(--plan)",n:1},pause:{l:"En pause",c:"var(--wait)",n:2},fait:{l:"Fait",c:"var(--ok)",n:4},idee:{l:"Idée",c:"var(--plan)",n:0}};
 const K=["cours","prevu","pause","fait"];
-let filt="tous";
-function dueList(){const t=today(),out=[];allMats().forEach(m=>m.notions.forEach(n=>{const due=(n.rap||[]).filter(d=>d<=t&&!(n.faits||[]).includes(d));if(due.length)out.push({m,n,d:due[0]})}));return out}
+let filt="cours";
+const aFaire=n=>(n.rap||[]).filter(d=>d<=today()&&!(n.faits||[]).includes(d));
+const trouve=(mid,id)=>{const m=allMats().find(m=>m.id===mid);return{m,n:m?.notions.find(n=>n.id===id)}};
+function dueList(){const out=[];allMats().forEach(m=>m.notions.forEach(n=>{const due=aFaire(n);if(due.length)out.push({m,n,d:due[0]})}));return out.sort((a,b)=>a.d.localeCompare(b.d))}
 function nextPlanned(){const t=today(),lim=addDays(t,7),out=[];allMats().forEach(m=>m.notions.forEach(n=>{if(n.plan&&n.plan>=t&&n.plan<=lim&&n.st<2)out.push({m,n})}));return out.sort((a,b)=>a.n.plan.localeCompare(b.n.plan))}
+function joursActifs(){const s=new Set();years().forEach(a=>(a.seances||[]).forEach(d=>s.add(d)));allMats().forEach(m=>m.notions.forEach(n=>{[n.vu,n.su,...(n.rev||[]).map(r=>r.d)].forEach(d=>d&&s.add(d))}));return s}
+const PLAY='<i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i>';
 function rAccueil(){
   const v=st.vie,el=$("accueil");
   if(!v&&!st.l1){el.innerHTML=`<div class="empty"><h2>Bienvenue</h2><p>Tes carnets ne sont pas encore sur cet appareil.</p><p><button class="btn pri" onclick="openCfg()">Connecter mon GitHub</button></p><p><button class="btn" onclick="$('fileIn').click()">Importer les fichiers JSON</button></p></div>`;return}
-  let h=conflict?`<div class="warn"><b>Conflit sur ${conflict==="l1"?"le carnet d'études":"le Carnet de vie"}</b> : le fichier a changé ailleurs (Claude ou un autre appareil) pendant que tu modifiais ici.<div class="row" style="margin-top:8px"><button class="btn" onclick="resolve(false)">Prendre celle du cloud</button><button class="btn pri" onclick="resolve(true)">Garder la mienne</button></div></div>`:"";
+  let h=conflict?`<div class="warn"><b>Même ligne modifiée des deux côtés dans ${conflict==="l1"?"le carnet d'études":"le Carnet de vie"}</b> : ici et dans ton dépôt. Laquelle garder ?<div class="row" style="margin-top:8px"><button class="btn" onclick="resolve(false)">Celle du dépôt</button><button class="btn pri" onclick="resolve(true)">La mienne</button></div></div>`:"";
+  if(jeton)h+=`<div class="warn"><b>GitHub refuse ton jeton</b>, il a peut-être expiré. Tes modifs restent sur cet appareil en attendant.<div class="row" style="margin-top:8px"><button class="btn pri" onclick="openCfg()">Mettre un nouveau jeton</button></div></div>`;
   const ex=v?.examen;
-  if(ex){const now=new Date(),e=new Date(ex.date),s=new Date(ex.depuis||today());const j=Math.max(0,Math.ceil((e-now)/864e5));el.frac=Math.min(1,Math.max(0,(now-s)/(e-s)));
-    h+=`<div class="hero"><svg class="ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="50"/><circle class="pg" id="pg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/><text x="60" y="66">${j}</text><text class="u" x="60" y="86">jour${j>1?"s":""}</text></svg><div><b>${esc(ex.titre)}</b><p>${esc(ex.detail)}</p></div></div>`}
-  if(v?.plan?.length){const t=today();const cur=v.plan.findIndex(p=>p.fin>=t);h+=`<div class="steps">${v.plan.map((p,i)=>`<div class="st ${cur<0||i<cur?"done":i==cur?"now":""}"><b>${esc(p.quand)}</b>${esc(p.quoi)}</div>`).join("")}</div>`}
+  if(ex&&new Date(ex.date)>new Date(Date.now()-864e5)){const now=new Date(),e=new Date(ex.date),s=new Date(ex.depuis||today());const j=Math.max(0,Math.round((new Date(ex.date.slice(0,10)+"T12:00")-new Date(today()+"T12:00"))/864e5));el.frac=Math.min(1,Math.max(0,(now-s)/(e-s)));
+    h+=`<div class="hero"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${j} jours avant ${esc(ex.titre)}"><circle class="tr" cx="60" cy="60" r="50"/><circle class="pg" id="pg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/><text x="60" y="66">${j}</text><text class="u" x="60" y="86">jour${j>1?"s":""}</text></svg><div><b>${esc(ex.titre)}</b><p>${esc(ex.detail)}</p></div></div>`}
+  if(v?.plan?.length&&v.plan.some(p=>p.fin>=today())){const t=today();const c=v.plan.findIndex(p=>p.fin>=t);h+=`<div class="steps">${v.plan.map((p,i)=>`<div class="st ${i<c?"done":i==c?"now":""}"><b>${esc(p.quand)}</b>${esc(p.quoi)}</div>`).join("")}</div>`}
   const due=dueList(),nx=nextPlanned();
-  h+=`<div class="box"><h3>À revoir aujourd'hui ${due.length?`(${due.length})`:""}</h3>${due.length?due.map((x,i)=>`<div class="rv"><div><b>${esc(x.n.t)}</b><br><span class="small">${esc(x.m.nom)} · prévu le ${fr(x.d)}${x.n.err?" · "+esc(x.n.err):""}</span></div><button class="ok" data-due="${i}">Fait</button></div>`).join(""):'<p class="small">Rien à revoir. Bien joué.</p>'}</div>`;
-  if(nx.length)h+=`<div class="box"><h3>Prochaines notions prévues</h3>${nx.map(x=>`<div class="rv"><div><b>${esc(x.n.t)}</b><br><span class="small">${esc(x.m.nom)} · le ${fr(x.n.plan)}</span></div></div>`).join("")}</div>`;
-  if(v)h+=`<div class="sum">${K.map(s=>`<button data-f="${s}"><b style="color:${ST[s].c}">${v.projets.filter(p=>p.etat==s).length}</b><span>${ST[s].l}</span></button>`).join("")}</div>`;
+  if(st.l1){const n=Math.min(6,due.length);
+    h+=`<div class="duo"><button class="go" id="goRev"><b>${n?`Révision : ${n} carte${n>1?"s":""}`:"Rien à revoir aujourd'hui"}</b><span>${n?`${due.length>n?`Les plus anciennes sur ${due.length}. `:""}De mémoire, environ ${n*2} min`:"Tu peux quand même t'entraîner sur 3 cartes"}</span>${PLAY}</button>`;
+    const act=joursActifs(),t=today(),J=[...Array(28)].map((_,i)=>addDays(t,i-27)),nb=J.filter(d=>act.has(d)).length;
+    h+=`<div class="box"><h3>${nb} jour${nb>1?"s":""} de travail noté${nb>1?"s":""} en 4 semaines</h3><div class="heat" role="img" aria-label="${nb} jours sur 28">${J.map((d,i)=>`<i class="${act.has(d)?"on":""} ${d===t?"td":""}" title="${fr(d)}" style="animation-delay:${i*12}ms"></i>`).join("")}</div><p class="small">Le carré entouré est aujourd'hui.</p></div>`;
+    if(nx.length)h+=`<div class="box"><h3>Bientôt au programme</h3><ul class="nxl">${nx.slice(0,4).map(x=>`<li><b>${fr(x.n.plan)}</b><span>${esc(x.n.t)}</span></li>`).join("")}</ul></div>`;
+    const p=v?.projets.filter(p=>p.etat==="cours")||[];
+    if(p.length){const q=p[Math.floor(Date.parse(t)/864e5)%p.length];h+=`<div class="box"><h3>Projet du jour : ${esc(q.nom)}</h3><p>${esc(q.prochaine||q.description)}</p><button class="lk" id="voirP">Voir les ${p.length} projets en cours</button></div>`}
+    h+="</div>"}
   el.innerHTML=h;
-  el.querySelectorAll("[data-due]").forEach(b=>b.onclick=()=>{const x=due[+b.dataset.due];const id=x.n.id,mid=x.m.id;(x.n.faits=x.n.faits||[]).push(x.d);touch("l1");render();toast("Rappel fait",()=>{const n=allMats().find(m=>m.id===mid)?.notions.find(n=>n.id===id);if(!n)return;n.faits=(n.faits||[]).filter(d=>d!==x.d);if(!n.faits.length)delete n.faits;touch("l1");render();toast("Rappel remis")})});
-  el.querySelectorAll(".sum button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;go("projets")});
+  if($("goRev"))$("goRev").onclick=()=>reviser();
+  if($("voirP"))$("voirP").onclick=()=>{filt="cours";go("projets")};
+  const now=el.querySelector(".st.now");if(now)now.parentNode.scrollLeft=now.offsetLeft-now.parentNode.offsetLeft-90;
 }
 
-/* ---------- Études : Carnet L1 ---------- */
+/* ---------- Révision de mémoire ---------- */
+/* On se souvient d'abord, on vérifie ensuite. Le prochain rappel dépend de la réponse :
+   raté = demain, hésité = dans 3 jours, su = 7, 14, 30 puis 60 jours si aucun rappel n'est déjà prévu. */
+const suite=n=>{const r=n.rev||[],js=new Set();for(let i=r.length-1;i>=0&&r[i].r===2;i--)js.add(r[i].d);return js.size};
+function noter(n,r){
+  const t=today(),du=aFaire(n);n.rev=[...(n.rev||[]),{d:t,r}];if(du.length)n.faits=[...(n.faits||[]),...du];
+  n.rap=n.rap||[];const fut=n.rap.filter(d=>d>t&&!(n.faits||[]).includes(d)),add=x=>{const d=addDays(t,x);if(!n.rap.includes(d))n.rap.push(d)};
+  if(r===0){add(1);if(!fut.some(d=>d>=addDays(t,2)&&d<=addDays(t,4)))add(3)}
+  else if(r===1){if(!fut.some(d=>d<=addDays(t,3)))add(3)}
+  else if(!fut.length)add([7,14,30,60][Math.min(3,Math.max(0,suite(n)-1))]);
+  n.rap.sort();
+}
+let S=null;
+function reviser(liste){
+  const vus=()=>allMats().flatMap(m=>m.notions.filter(n=>n.st>0).map(n=>({m,n})));
+  let L=liste||dueList().slice(0,6);
+  if(!L.length)L=vus().sort((a,b)=>((a.n.rev||[]).at(-1)?.d||"").localeCompare((b.n.rev||[]).at(-1)?.d||"")).slice(0,3);
+  if(!L.length){toast("Passe d'abord une notion en « vu »");return}
+  S={L:L.map(x=>[x.m.id,x.n.id]),i:0,r:[],dos:false};
+  $("revD").showModal();rRev();
+}
+function rRev(){
+  const D=$("revD"),fin=S.i>=S.L.length;
+  const tete=`<div class="sh"><h3>${fin?"Bilan":"Révision"}</h3>${S.r.length&&!fin?'<button class="lk" data-un>Annuler la dernière</button>':""}<button class="ib" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pr" style="padding-top:12px">${S.L.map((_,i)=>`<i class="${i<S.r.length?"r"+S.r[i].r:i===S.i?"cu":""}"></i>`).join("")}</div>`;
+  if(fin){finRev(D,tete);return}
+  const {m,n}=trouve(...S.L[S.i]);if(!n){S.L.splice(S.i,1);return rRev()}
+  D.innerHTML=tete+`<div class="scene"><div class="fl" id="fl"><button class="fc a" id="recto"><small>${esc(m.nom)}</small><b>${esc(n.q||n.t)}</b><small>Sur papier ou dans ta tête : la recette en 3 lignes, sans regarder.</small></button>
+  <div class="fc b" id="verso" inert><h3>${esc(n.t)}</h3><div class="pg2"><b>Ta recette</b>${n.recette?.length?`<ol style="margin:4px 0;padding-left:20px">${n.recette.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>`:"<p>Pas encore écrite. Compare avec ton cours.</p>"}<button class="lk" id="recB">${n.recette?.length?"Modifier":"Écrire ma recette"}</button></div>${n.err?`<div class="pg2"><b>Ton piège</b>${esc(n.err)}</div>`:""}${n.src?`<div class="pg2"><b>Où vérifier</b>${esc(n.src)}</div>`:""}</div></div></div>
+  <div class="rt" id="rt"><button class="see">Vérifier</button></div>`;
+  const dos=()=>{S.dos=true;$("fl").classList.add("bk");$("recto").inert=true;$("verso").inert=false;$("rt").innerHTML='<button class="x0" data-r="0">Raté<small>demain</small></button><button class="x1" data-r="1">Hésité<small>3 jours</small></button><button class="x2" data-r="2">Su<small>plus tard</small></button>';$("rt").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>rep(+b.dataset.r))};
+  const rep=r=>{const {n}=trouve(...S.L[S.i]);S.r.push({r,av:JSON.stringify(n)});noter(n,r);touch("l1");S.i++;S.dos=false;rRev()};
+  S.dosFn=dos;S.repFn=rep;
+  $("recto").onclick=dos;$("rt").firstChild.onclick=dos;if(S.dos)dos();
+  $("recB").onclick=async()=>{if(await recette(m.id,n.id))rRev()};
+  tetB(D);
+  if(!S.dos)$("recto").focus({preventScroll:true});
+}
+function tetB(D){D.querySelector("[data-x]").onclick=()=>D.close();const u=D.querySelector("[data-un]");if(u)u.onclick=()=>{const p=S.r.pop();S.i--;S.dos=false;const {n}=trouve(...S.L[S.i]);const av=JSON.parse(p.av);["rev","faits","rap"].forEach(k=>{if(av[k])n[k]=av[k];else delete n[k]});touch("l1");rRev()}}
+async function recette(mid,id){const {n}=trouve(mid,id);const r=await ask("Ma recette : "+n.t,[{k:"x",l:"Avec tes mots, une étape par ligne",type:"textarea"}],{x:(n.recette||[]).join("\n")});if(!r)return false;const L=r.x.split("\n").map(s=>s.trim()).filter(Boolean);if(L.length)n.recette=L;else delete n.recette;touch("l1");return true}
+function finRev(D,tete){
+  const c=[0,1,2].map(q=>S.r.filter(x=>x.r===q).length),R=S.L.map((k,i)=>({...trouve(...k),r:S.r[i].r}));
+  const bas=R.filter(x=>x.r<2),pr=R.filter(x=>x.r===2&&x.n.st===1&&suite(x.n)>=3);
+  D.innerHTML=tete+`<div class="sb fin"><div class="big">${c[2]} / ${R.length}</div><p>su${c[2]>1?"s":""} de mémoire. ${bas.length?"Le reste revient tout seul dans quelques jours.":"Tout est passé."}</p>
+  ${bas.length?`<div class="box"><h3>À reprendre</h3>${bas.map(x=>`<div class="nt"><span class="dots" style="margin-top:7px"><i class="r${x.r}"></i></span><div><b>${esc(x.n.t)}</b>${x.n.err?`<div class="e">${esc(x.n.err)}</div>`:""}</div></div>`).join("")}</div>`:""}
+  ${pr.length?`<div class="box"><h3>Réussi 3 jours différents de suite</h3>${pr.map(x=>`<div class="rv"><div><b>${esc(x.n.t)}</b></div><button class="ok" data-su="${esc(x.m.id)}|${esc(x.n.id)}">Passer en su</button></div>`).join("")}</div>`:""}
+  <p class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="cpB">Copier mon bilan</button><button class="btn pri" data-f>Terminer</button></p></div>`;
+  tetB(D);D.querySelector("[data-f]").onclick=()=>D.close();
+  D.querySelectorAll("[data-su]").forEach(b=>b.onclick=()=>{const {n}=trouve(...b.dataset.su.split("|"));n.st=2;n.su=today();touch("l1");b.textContent="Su";b.disabled=true;confetti()});
+  $("cpB").onclick=async()=>{const t=`Révision du ${fr(today())} (de mémoire)\n`+R.map(x=>`- ${x.m.nom}, ${x.n.t} : ${["raté","hésité","su"][x.r]}`).join("\n");try{await navigator.clipboard.writeText(t);toast("Bilan copié")}catch{toast("Copie impossible ici")}};
+  if(c[2]&&!S.fete){S.fete=true;confetti()}
+}
+document.addEventListener("keydown",e=>{if(!$("revD").open||$("dlg").open||!S||S.i>=S.L.length||e.target.closest("[data-x],[data-un],#recB"))return;if(!S.dos&&(e.key===" "||e.key==="Enter")){e.preventDefault();S.dosFn()}else if(S.dos&&"123".includes(e.key)&&e.key.length===1){e.preventDefault();S.repFn(+e.key-1)}});
+["revD","matD","srD"].forEach(i=>$(i).addEventListener("close",()=>{document.body.append($("toast"));if(!busy()){render();sync(true)}}));
+
+/* ---------- Études : matières ---------- */
 const SL=["À voir","Vu","Su"];
-let openMat=new Set();
+let matO=null,matF="tous";
 function rNotions(){
-  const el=$("e1"),Y=st.l1&&curYear(),L=Y;
-  if(!L){el.innerHTML='<p class="small">Carnet d\'études pas encore chargé.</p>';return}
-  el.innerHTML=`<div class="chips">${years().map(a=>`<button class="chip" data-y="${esc(a.id)}" aria-pressed="${a===Y}">${esc(a.id)}</button>`).join("")}<button class="chip" data-y="+">+ Année</button></div><p><b>${esc(Y.nom)}</b></p><p class="small">Touche l'étiquette pour avancer (à voir → vu → su). Passer en « vu » programme les rappels J+1, J+3, J+7. Touche le titre pour modifier.</p>`+
-  L.matieres.slice().sort((a,b)=>(a.ordre??99)-(b.ordre??99)).map(m=>{const n=m.notions.length||1,s2=m.notions.filter(x=>x.st==2).length,s1=m.notions.filter(x=>x.st==1).length;
-    return `<details class="tile mat" data-m="${esc(m.id)}" ${openMat.has(m.id)?"open":""} style="--c:var(--sup);margin-bottom:10px"><summary><h3>${esc(m.nom)}</h3><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span class="tg">${s2} su · ${s1} vu · ${m.notions.length-s1-s2} à voir${m.examen?" · "+esc(m.examen):""}</span><span class="prog"><i class="s2" style="width:${s2/n*100}%"></i><i class="s1" style="width:${s1/n*100}%"></i></span></summary><div class="body">
-    ${m.info?`<p class="small">${esc(m.info)}</p>`:""}
-    ${(m.evals||[]).length?`<p>${m.evals.map(e=>`<span class="ev">${esc(e.q)} : <b>${esc(e.note)}</b>${e.est?" (estimé)":""}</span>`).join("")}</p>`:""}
-    ${m.notions.map((x,i)=>`<div class="nt"><button class="pill p${x.st||0}" data-adv="${i}">${SL[x.st||0]}</button><div class="t" data-ed="${i}"><b>${esc(x.t)}</b><div class="m">${[x.src,x.vu&&"vu "+fr(x.vu),x.su&&"su "+fr(x.su),x.plan&&"prévu "+fr(x.plan),(x.rap||[]).filter(d=>!(x.faits||[]).includes(d)).length?"rappels "+(x.rap||[]).filter(d=>!(x.faits||[]).includes(d)).map(fr).join(", "):""].filter(Boolean).map(esc).join(" · ")}</div>${x.err?`<div class="e">⚠ ${esc(x.err)}</div>`:""}</div></div>`).join("")}
-    <button class="add" data-addn>+ Notion</button><button class="lk" data-edm>Modifier la matière (examen, notes)</button></div></details>`}).join("")+
-  `<button class="add" id="addM">+ Matière</button>`;
-  el.querySelectorAll(".mat").forEach(d=>{const m=L.matieres.find(x=>x.id===d.dataset.m);
-    d.ontoggle=()=>d.open?openMat.add(m.id):openMat.delete(m.id);
-    d.querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>{const x=m.notions[+b.dataset.adv];advance(x);touch("l1");rNotions();rAccueil()});
-    d.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>editNotion(m,+b.dataset.ed));
-    d.querySelector("[data-addn]").onclick=()=>editNotion(m,-1);
-    d.querySelector("[data-edm]").onclick=()=>editMat(m);
-  });
+  const el=$("e1"),Y=st.l1&&curYear();
+  if(!Y){el.innerHTML='<p class="small">Carnet d\'études pas encore chargé.</p>';return}
+  const C=2*Math.PI*40;
+  el.innerHTML=`<div class="chips">${years().map(a=>`<button class="chip" data-y="${esc(a.id)}" aria-pressed="${a===Y}">${esc(a.id)}</button>`).join("")}<button class="chip" data-y="+">+ Année</button></div><p class="lg"><span><i style="background:var(--ok)"></i>su</span><span><i style="background:var(--wait)"></i>vu</span><span><i style="background:var(--line)"></i>à voir</span></p><div class="mats">`+
+  Y.matieres.slice().sort((a,b)=>(a.ordre??99)-(b.ordre??99)).map((m,i)=>{const n=m.notions.length||1,s2=m.notions.filter(x=>x.st==2).length,s1=m.notions.filter(x=>x.st==1).length,du=m.notions.filter(x=>aFaire(x).length).length;
+    return `<button class="mt" data-m="${esc(m.id)}" style="animation-delay:${i*40}ms"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="c0" cx="50" cy="50" r="40"/><circle class="c1" cx="50" cy="50" r="40" stroke-dasharray="${(s1+s2)/n*C} ${C}"/><circle class="c2" cx="50" cy="50" r="40" stroke-dasharray="${s2/n*C} ${C}"/><text x="50" y="58">${s2}/${m.notions.length}</text></svg><b>${esc(m.nom)}</b><span>${du?`${du} à revoir`:esc((m.evals||[]).at(-1)?`${m.evals.at(-1).q.split(" ")[0]} : ${m.evals.at(-1).note}${m.evals.at(-1).est?" (estimé)":""}`:`${s1} vu${s1>1?"s":""}`)}</span></button>`}).join("")+
+  `</div><button class="add" id="addM">+ Matière</button>`;
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{matO=b.dataset.m;matF="tous";$("matD").showModal();rMat()});
   $("addM").onclick=()=>editMat(null);
-  el.querySelectorAll("[data-y]").forEach(b=>b.onclick=async()=>{if(b.dataset.y!=="+"){st.l1.annee_courante=b.dataset.y;save();rNotions();return}
-    const r=await ask("Nouvelle année",[{k:"id",l:"Code court",ph:"L2"},{k:"nom",l:"Nom complet",ph:"L2 Maths, UBO Brest, 2027-2028"},{k:"cur",l:"En faire l'année en cours",type:"check",def:true}]);
-    if(!r||!r.id)return;if(years().some(a=>a.id===r.id)){toast("Cette année existe déjà");return}st.l1.annees.push({id:r.id,nom:r.nom||r.id,matieres:[]});if(r.cur)st.l1.annee_courante=r.id;touch("l1");render()});
+  el.querySelectorAll("[data-y]").forEach(b=>b.onclick=async()=>{if(b.dataset.y!=="+"){st.annee=b.dataset.y;save();rNotions();rSim();return}
+    const r=await ask("Nouvelle année",[{k:"id",l:"Code court",ph:"L2"},{k:"nom",l:"Nom complet",ph:"L2 Maths, 2027-2028"},{k:"cur",l:"En faire l'année en cours",type:"check",def:true}]);
+    if(!r||!r.id)return;if(years().some(a=>a.id===r.id)){toast("Cette année existe déjà");return}st.l1.annees.push({id:r.id,nom:r.nom||r.id,matieres:[]});if(r.cur)st.l1.annee_courante=r.id;st.annee=r.id;touch("l1");render()});
+  if($("matD").open)rMat();
+}
+function rMat(){
+  const D=$("matD"),m=curYear().matieres.find(x=>x.id===matO);if(!m){D.close();return}
+  const nb=s=>m.notions.filter(x=>(x.st||0)===s).length,y=D.querySelector(".sb")?.scrollTop||0;
+  D.innerHTML=`<div class="sh"><h3>${esc(m.nom)}</h3><button class="ib" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sb">
+  ${m.examen||m.info?`<p class="small" style="margin-top:0">${[m.examen,m.info].filter(Boolean).map(esc).join(". ")}</p>`:""}
+  ${(m.evals||[]).length?`<p>${m.evals.map(e=>`<span class="ev">${esc(e.q)} : <b>${esc(e.note)}</b>${e.est?" (estimé)":""}</span>`).join("")}</p>`:""}
+  ${m.notions.some(n=>n.st>0)?`<button class="go" data-rv style="margin:6px 0 14px"><b>Réviser 5 notions</b><span>Les moins solides d'abord</span>${PLAY}</button>`:""}
+  <div class="chips">${[["tous",`Toutes (${m.notions.length})`],[0,`À voir (${nb(0)})`],[1,`Vu (${nb(1)})`],[2,`Su (${nb(2)})`]].map(([f,l])=>`<button class="chip" data-f="${f}" aria-pressed="${f==matF}">${l}</button>`).join("")}</div>
+  ${m.notions.map((x,i)=>[x,i]).filter(([x])=>matF==="tous"||(x.st||0)==matF).map(([x,i])=>{const R=(x.rap||[]).filter(d=>!(x.faits||[]).includes(d));return `<div class="nt"><button class="pill p${x.st||0}" data-adv="${i}" aria-label="${SL[x.st||0]}, toucher pour avancer">${SL[x.st||0]}</button><div class="t" data-ed="${i}" role="button" tabindex="0"><b>${esc(x.t)}</b>${x.rev?.length?`<span class="dots" title="Dernières révisions">${x.rev.slice(-5).map(r=>`<i class="r${+r.r}"></i>`).join("")}</span>`:""}<div class="m">${[x.src,x.vu&&"vu "+fr(x.vu),x.su&&"su "+fr(x.su),x.plan&&"prévu "+fr(x.plan),R.length?"rappels "+R.map(fr).join(", "):""].filter(Boolean).map(esc).join(" · ")}</div>${x.err?`<div class="e">${esc(x.err)}</div>`:""}</div></div>`}).join("")||'<p class="small">Rien dans cette catégorie.</p>'}
+  <button class="add" data-addn>+ Notion</button><button class="lk" data-edm>Modifier la matière (examen, notes)</button></div>`;
+  D.querySelector(".sb").scrollTop=y;
+  D.querySelector("[data-x]").onclick=()=>D.close();
+  D.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{matF=b.dataset.f;rMat()});
+  const rv=D.querySelector("[data-rv]");if(rv)rv.onclick=()=>{const w=n=>((n.rev||[]).at(-1)?.r??0.5)+(n.st===2?2:0);reviser(m.notions.filter(n=>n.st>0).sort((a,b)=>w(a)-w(b)).slice(0,5).map(n=>({m,n})))};
+  D.querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>{const x=m.notions[+b.dataset.adv],av=JSON.stringify(x);if(!advance(x))return;touch("l1");rMat();toast(x.st===2?"Su !":"Vu : rappels J+1, J+3, J+7",()=>{const i=m.notions.indexOf(x);if(i<0)return;m.notions[i]=JSON.parse(av);touch("l1");rMat()});if(x.st===2)confetti()});
+  D.querySelectorAll("[data-ed]").forEach(b=>{b.onclick=()=>editNotion(m,+b.dataset.ed);b.onkeydown=e=>{if(e.key==="Enter")b.onclick()}});
+  D.querySelector("[data-addn]").onclick=()=>editNotion(m,-1);
+  D.querySelector("[data-edm]").onclick=()=>editMat(m);
 }
 function sched(x,from){x.rap=(x.rap||[]).filter(d=>d<from||(x.faits||[]).includes(d));[1,3,7].forEach(n=>x.rap.push(addDays(from,n)))}
-function advance(x){const t=today();x.st=x.st||0;if(x.st===0){x.st=1;x.vu=t;sched(x,t);toast("Vu : rappels J+1, J+3, J+7 programmés")}else if(x.st===1){x.st=2;x.su=t;toast("Su ! 🎉")}else toast("Déjà su. Touche le titre pour changer.")}
+function advance(x){const t=today();x.st=x.st||0;if(x.st===0){x.st=1;x.vu=t;sched(x,t);return true}if(x.st===1){x.st=2;x.su=t;return true}toast("Déjà su. Touche le titre pour changer.");return false}
 async function editNotion(m,i){
   const x=i<0?{st:0}:m.notions[i];
-  const r=await ask(i<0?"Nouvelle notion · "+m.nom:"Notion · "+m.nom,[{k:"t",l:"Titre"},{k:"src",l:"Source (cours, TD…)"},{k:"st",l:"Statut",type:"select",o:[[0,"À voir"],[1,"Vu"],[2,"Su"]]},{k:"plan",l:"Prévue le",type:"date"},{k:"err",l:"Erreur à retenir",type:"textarea"},{k:"resched",l:"Reprogrammer les rappels J+1, J+3, J+7 à partir d'aujourd'hui",type:"check"}],x,{del:i>=0});
+  const r=await ask(i<0?"Nouvelle notion · "+m.nom:"Notion · "+m.nom,[{k:"t",l:"Titre"},{k:"q",l:"Question de la carte, si le titre donne la réponse"},{k:"src",l:"Source (cours, TD…)"},{k:"st",l:"Statut",type:"select",o:[[0,"À voir"],[1,"Vu"],[2,"Su"]]},{k:"plan",l:"Prévue le",type:"date"},{k:"err",l:"Erreur à retenir",type:"textarea"},{k:"recette",l:"Ma recette, une étape par ligne",type:"textarea"},{k:"resched",l:"Reprogrammer les rappels J+1, J+3, J+7 à partir d'aujourd'hui",type:"check"}],{...x,recette:(x.recette||[]).join("\n")},{del:i>=0});
   if(r==="del"){if(confirm("Supprimer cette notion ?")){m.notions.splice(i,1);touch("l1");render()}return}
   if(!r||!r.t)return;
-  const old=x.st||0;Object.assign(x,{t:r.t,src:r.src,st:+r.st});["plan","err","src"].forEach(k=>{if(r[k])x[k]=r[k];else delete x[k]});
+  const old=x.st||0;Object.assign(x,{t:r.t,src:r.src,st:+r.st});["plan","err","src","q"].forEach(k=>{if(r[k])x[k]=r[k];else delete x[k]});
+  const rc=r.recette.split("\n").map(s=>s.trim()).filter(Boolean);if(rc.length)x.recette=rc;else delete x.recette;
   if(x.st>=1&&old<1){x.vu=x.vu||today();sched(x,today())}if(x.st===2&&old<2)x.su=today();
   if(r.resched)sched(x,today());
   if(i<0){x.id=uid(r.t);m.notions.push(x)}
@@ -332,21 +512,52 @@ function bars(list,cls){return `<div class="notes ${cls||""}">${list.map(([m,w,t
 function rEtudes(){
   rNotions();const v=st.vie;if(!v)return;
   const n=v.notes||{liste:[]};
-  $("e2").innerHTML=`<div class="box" style="margin-top:0"><h3>${esc(n.titre||"Notes")}</h3>${bars(n.liste.map(x=>[x.nom,x.note*5,String(x.note).replace(".",","),x.note<10]),"ten")}<p class="small">${esc(n.remarque||"")}</p><button class="lk" id="edNotes">Modifier</button></div>`;
+  $("e2").innerHTML=`<div id="sim"></div><div class="box"><h3>${esc(n.titre||"Notes")}</h3>${bars(n.liste.map(x=>[x.nom,x.note*5,String(x.note).replace(".",","),x.note<10]),"ten")}<p class="small">${esc(n.remarque||"")}</p><button class="lk" id="edNotes">Modifier</button></div>`;
   $("edNotes").onclick=async()=>{const r=await ask("Notes",[{k:"titre",l:"Titre"},{k:"liste",l:"Une par ligne : « Maths : 14 »",type:"textarea"},{k:"remarque",l:"Remarque",type:"textarea"}],{...n,liste:n.liste.map(x=>`${x.nom} : ${x.note}`).join("\n")});if(!r)return;v.notes={titre:r.titre,remarque:r.remarque,liste:r.liste.split("\n").filter(l=>l.includes(":")).map(l=>{const k=l.lastIndexOf(":");return{nom:l.slice(0,k).trim(),note:parseFloat(l.slice(k+1).replace(",","."))||0}})};touch("vie");render()};
+  rSim();
   $("e3").innerHTML=`<div class="grid">${blocs(v.blocs.etudes,"etudes")}</div>`;wireBlocs($("e3"));
   $("e4").innerHTML=`<div class="grid">${blocs(v.blocs.methode,"methode")}</div>`;wireBlocs($("e4"));
   $("e5").innerHTML=`<p class="small">Ta fiche d'apprenant : ce que tu sais de toi, à garder à jour. Une IA (ou un prof) peut la lire pour t'aider comme tu apprends le mieux.</p><div class="grid">${blocs(v.blocs.profil,"profil")}</div>`;wireBlocs($("e5"));
 }
 
+/* ---------- Simulateur de note d'UE ---------- */
+/* matiere.ue = {ects, tp?, partiel?, cc?, final} ; chaque partie = {poids, note|null}.
+   final.cc présent : on garde le meilleur entre le final seul et (2 × final + CC) / 3. */
+const PART={tp:"TP",partiel:"Partiel",cc:"CC",final:"Final"},n1=x=>(Math.round(x*10)/10).toString().replace(".",",");
+let simM="maths";
+function ueNote(u,g){let s=0;for(const k of ["tp","partiel","cc"])if(u[k])s+=u[k].poids*(u[k].note??g(k));let F=u.final.note??g("final");if("cc" in u.final)F=Math.max(F,(2*F+(u.final.cc??g("fcc")))/3);return s+u.final.poids*F}
+function rSim(){
+  const el=$("sim");if(!el||!st.l1)return;const L=curYear().matieres.filter(m=>m.ue?.final);if(!L.length){el.innerHTML="";return}
+  const m=L.find(x=>x.id===simM)||L[0],u=m.ue;simM=m.id;st.sim=st.sim||{};const v=st.sim[m.id]=st.sim[m.id]||{},g=k=>v[k]??(k==="fcc"?0:10);
+  const inc=[];["tp","partiel","cc"].forEach(k=>u[k]&&inc.push([k,PART[k],u[k].note]));if("cc" in u.final)inc.push(["fcc","CC (compte seulement s'il aide)",u.final.cc]);inc.push(["final","Final",u.final.note]);
+  el.innerHTML=`<div class="chips">${L.map(x=>`<button class="chip" data-m="${esc(x.id)}" aria-pressed="${x===m}">${esc(x.nom)}</button>`).join("")}</div><div class="box sim" style="margin-top:0"><h3>Simulateur : note de l'UE</h3><output id="simO"></output><p id="simT"></p>
+  ${inc.map(([k,l,n])=>`<div class="sl">${n!=null?`<div><span>${l}</span><span><b>${n1(n)}</b> <button class="lk" data-un="${k}">Changer</button></span></div>`:`<div><label for="s-${k}">${l}</label><b id="v-${k}"></b></div><input type="range" id="s-${k}" min="0" max="20" step="0.5" value="${g(k)}"><button class="lk" data-ok="${k}" style="justify-self:start;padding:0">C'est ma vraie note</button>`}</div>`).join("")}</div>`;
+  const maj=()=>{const x=ueNote(u,g),o=$("simO");o.textContent=n1(x);o.className=x>=9.995?"ok2":"ko";inc.forEach(([k,,n])=>{if(n==null)$("v-"+k).textContent=n1(g(k))});
+    let b=null;if(u.final.note==null)for(let f=0;f<=20;f+=.1)if(ueNote(u,k=>k==="final"?f:g(k))>=9.995){b=f;break}
+    $("simT").textContent=u.final.note!=null?"Avec tes vraies notes et les curseurs restants.":b===null?"Même 20 au final ne suffit pas pour 10 ici : la compensation prend le relais.":`Pour 10 à l'UE, il faut ${n1(Math.ceil(b*10-1e-6)/10)} au final.`};
+  maj();
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{simM=b.dataset.m;rSim()});
+  inc.forEach(([k,,n])=>{if(n==null)$("s-"+k).oninput=e=>{v[k]=+e.target.value;maj();save()}});
+  const pose=(k,x)=>{if(k==="fcc")u.final.cc=x;else u[k].note=x;touch("l1");rSim()};
+  el.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>{const k=b.dataset.un;v[k]=k==="fcc"?u.final.cc:u[k].note;pose(k,null)});
+  el.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const k=b.dataset.ok;const r=await ask("Vraie note",[{k:"x",l:"Note sur 20"}],{x:n1(g(k))});if(!r)return;const x=parseFloat(r.x.replace(",","."));if(!(x>=0&&x<=20)){toast("Il faut une note entre 0 et 20");return}
+    if(k==="final"){m.evals=m.evals||[];const e=m.evals.find(e=>e.est&&/^final/i.test(e.q));if(e){e.note=n1(x)+"/20";delete e.est}else m.evals.push({q:"Final",note:n1(x)+"/20"})}pose(k,x);rNotions()});
+}
+
 /* ---------- Projets ---------- */
-const tile=(p,i,isIdee)=>{const k=ST[isIdee?"idee":p.etat]||ST.prevu;return `<details class="tile" style="--c:${k.c};animation-delay:${i*35}ms"><summary><h3>${esc(p.nom)}</h3><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span class="tg"><span class="badge">${k.l}</span>${p.domaine?"· "+esc(p.domaine):""}${k.n?`<span class="track">${[1,2,3,4].map(n=>`<i class="${n<=k.n?"f":""}"></i>`).join("")}</span>`:""}</span></summary><div class="body"><p>${esc(p.description)}</p>${p.prochaine?`<p class="nx"><b>Prochaine étape :</b> ${esc(p.prochaine)}</p>`:""}<button class="lk" data-e="${i}">Modifier</button></div></details>`};
+const tile=(p,i,isIdee)=>{const k=ST[isIdee?"idee":p.etat]||ST.prevu;return `<details class="tile" style="--c:${k.c};animation-delay:${i*35}ms"><summary><h3>${esc(p.nom)}</h3><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span class="tg"><span class="badge">${k.l}</span>${p.domaine?"· "+esc(p.domaine):""}${k.n?`<span class="track">${[1,2,3,4].map(n=>`<i class="${n<=k.n?"f":""}"></i>`).join("")}</span>`:""}</span></summary><div class="body"><p>${esc(p.description)}</p>${p.prochaine?`<p class="nx"><b>Prochaine étape :</b> ${esc(p.prochaine)}</p>`:""}<div class="row" style="justify-content:flex-start;align-items:center">${!isIdee&&p.etat!=="fait"&&p.prochaine?`<button class="ok" data-ef="${i}">Étape faite</button>`:""}<button class="lk" data-e="${i}">Modifier</button></div>${p.hist?.length?`<ul class="hist">${p.hist.slice(-3).reverse().map(h=>`<li>${fr(h.d)} : ${esc(h.t)}</li>`).join("")}</ul>`:""}</div></details>`};
 function rProjets(){
   const v=st.vie;if(!v)return;const P=v.projets;
   $("chips").innerHTML=[["tous",`Tous (${P.length})`],...K.map(s=>[s,`${ST[s].l} (${P.filter(p=>p.etat==s).length})`])].map(([f,l])=>`<button class="chip" data-f="${f}" aria-pressed="${f==filt}">${l}</button>`).join("");
   const list=P.map((p,i)=>[p,i]).filter(([p])=>filt=="tous"||p.etat==filt).sort((a,b)=>K.indexOf(a[0].etat)-K.indexOf(b[0].etat));
   $("tiles").innerHTML=list.map(([p,i],j)=>tile(p,i).replace(`animation-delay:${i*35}ms`,`animation-delay:${j*35}ms`)).join("");
+  if(!list.length)$("tiles").innerHTML='<p class="small">Aucun projet ici.</p>';
   $("tiles").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>editProjet(+b.dataset.e));
+  $("tiles").querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>etape(+b.dataset.ef));
+}
+async function etape(i){
+  const p=st.vie.projets[i],r=await ask("Étape faite : "+p.nom,[{k:"t",l:"Ce qui a été fait",type:"textarea"},{k:"prochaine",l:"Et la suite ?",type:"textarea"},{k:"fini",l:"Le projet est fini",type:"check"}],{t:p.prochaine});
+  if(!r)return;p.hist=[...(p.hist||[]),{d:today(),t:r.t||p.prochaine}];p.prochaine=r.prochaine;if(r.fini)p.etat="fait";touch("vie");render();confetti();toast(r.fini?"Projet fini, bravo":"Étape notée")
 }
 async function editProjet(i){
   const P=st.vie.projets,p=i<0?{etat:"prevu"}:P[i];
@@ -368,9 +579,14 @@ function rCorps(){
 }
 
 /* ---------- Jalons, idées, machines ---------- */
+let moisO=null;
+const moisLu=s=>{const m=/(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*$/.exec(s||"");if(!m||+m[2]<1||+m[2]>12)return null;const t=today();let y=+m[3]||+t.slice(0,4);if(!m[3]&&+m[2]-+t.slice(5,7)>6)y--;return `${y}-${pad(+m[2])}`};
+const moisDe=j=>/^\d{4}-\d{2}$/.test(j.mois||"")?j.mois:moisLu(j.date)||today().slice(0,7);
 function rJalons(){
   const v=st.vie;if(!v)return;
-  $("j1").innerHTML=`<ol class="tl">${v.jalons.map((j,i)=>`<li class="${j.cle?"k":""}" data-j="${i}" style="animation-delay:${i*35}ms"><time>${esc(j.date)}</time>${esc(j.texte)}</li>`).join("")}</ol><button class="add" id="addJ">+ Jalon</button>`;
+  const mois=[...new Set(v.jalons.map(moisDe))].sort(),now=today().slice(0,7);if(!mois.includes(moisO))moisO=mois.filter(m=>m<=now).pop()||mois[0];
+  $("j1").innerHTML=`<div class="chips">${mois.map(m=>`<button class="chip" data-mo="${m}" aria-pressed="${m===moisO}">${new Date(m+"-15T12:00").toLocaleDateString("fr-FR",{month:"short",year:m.slice(0,4)===now.slice(0,4)?undefined:"numeric"})}</button>`).join("")}</div><ol class="tl">${v.jalons.map((j,i)=>[j,i]).filter(([j])=>moisDe(j)===moisO).map(([j,i],q)=>`<li class="${j.cle?"k":""}" data-j="${i}" style="animation-delay:${q*35}ms"><time>${esc(j.date)}</time>${esc(j.texte)}</li>`).join("")}</ol><button class="add" id="addJ">+ Jalon</button>`;
+  $("j1").querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{moisO=b.dataset.mo;rJalons()});
   $("j1").querySelectorAll("[data-j]").forEach(li=>li.onclick=()=>editSimple("jalons",+li.dataset.j));$("addJ").onclick=()=>editSimple("jalons",-1);
   $("j2").innerHTML=`<div class="tiles">${v.idees.map((p,i)=>tile(p,i,true)).join("")}</div><button class="add" id="addI">+ Idée</button>`;
   $("j2").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>editSimple("idees",+b.dataset.e));$("addI").onclick=()=>editSimple("idees",-1);
@@ -384,16 +600,17 @@ async function editSimple(key,i){
   if(r==="del"){arr.splice(i,1);touch("vie");render();return}
   if(!r||!(r.nom||r.texte))return;
   if(key==="idees"&&r.promote){if(i>=0)arr.splice(i,1);st.vie.projets.push({nom:r.nom,etat:"prevu",domaine:"",description:r.description,prochaine:""});toast("Idée passée en projet")}
-  else{delete r.promote;if(i<0)arr.push(r);else Object.assign(x,r)}
+  else{delete r.promote;if(key==="jalons"){if(r.date!==x.date||!x.mois)r.mois=moisLu(r.date)||x.mois||today().slice(0,7);moisO=r.mois||x.mois}
+    if(i<0){if(key==="jalons"){let q=arr.findIndex(j=>moisDe(j)>r.mois);arr.splice(q<0?arr.length:q,0,r)}else arr.push(r)}else Object.assign(x,r)}
   touch("vie");render();
 }
 
 /* ---------- Réglages, import, export ---------- */
 function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function toMarkdown(){
-  const L=st.l1,v=st.vie;let s=`# Carnets de Mathis (export du ${today()})\n\n`;
-  if(L){(L.annees||[]).forEach(a=>{s+=`## Études : ${a.nom}\n\n`;a.matieres.forEach(m=>{s+=`### ${m.nom}\n\n`;if(m.examen)s+=`Examen : ${m.examen}\n\n`;if(m.info)s+=`${m.info}\n\n`;(m.evals||[]).forEach(e=>s+=`- Note ${e.q} : ${e.note}${e.est?" (estimée)":""}\n`);m.notions.forEach(n=>s+=`- [${["à voir","vu","su"][n.st||0]}] ${n.t}${n.src?` (${n.src})`:""}${n.vu?` · vu ${n.vu}`:""}${n.su?` · su ${n.su}`:""}${n.plan?` · prévu ${n.plan}`:""}${n.err?`\n  - Erreur : ${n.err}`:""}\n`);s+="\n"})})}
-  if(v){s+=`## Carnet de vie\n\n### Projets\n\n`;v.projets.forEach(p=>s+=`- **${p.nom}** (${ST[p.etat]?.l||p.etat}${p.domaine?", "+p.domaine:""}) : ${p.description}${p.prochaine?`\n  - Prochaine étape : ${p.prochaine}`:""}\n`);
+  const L=st.l1,v=st.vie;let s=`# Mes carnets (export du ${today()})\n\n`;
+  if(L){(L.annees||[]).forEach(a=>{s+=`## Études : ${a.nom}\n\n`;a.matieres.forEach(m=>{s+=`### ${m.nom}\n\n`;if(m.examen)s+=`Examen : ${m.examen}\n\n`;if(m.info)s+=`${m.info}\n\n`;(m.evals||[]).forEach(e=>s+=`- Note ${e.q} : ${e.note}${e.est?" (estimée)":""}\n`);m.notions.forEach(n=>s+=`- [${["à voir","vu","su"][n.st||0]}] ${n.t}${n.src?` (${n.src})`:""}${n.vu?` · vu ${n.vu}`:""}${n.su?` · su ${n.su}`:""}${n.plan?` · prévu ${n.plan}`:""}${n.err?`\n  - Erreur : ${n.err}`:""}${n.recette?.length?`\n  - Recette : ${n.recette.join(" ; ")}`:""}${n.rev?.length?`\n  - Révisions : ${n.rev.map(r=>`${r.d} ${["raté","hésité","su"][r.r]}`).join(", ")}`:""}\n`);s+="\n"})})}
+  if(v){s+=`## Carnet de vie\n\n### Projets\n\n`;v.projets.forEach(p=>s+=`- **${p.nom}** (${ST[p.etat]?.l||p.etat}${p.domaine?", "+p.domaine:""}) : ${p.description}${p.prochaine?`\n  - Prochaine étape : ${p.prochaine}`:""}${(p.hist||[]).map(h=>`\n  - ${h.d} : ${h.t}`).join("")}\n`);
     s+=`\n### Jalons\n\n`;v.jalons.forEach(j=>s+=`- ${j.date} : ${j.texte}\n`);s+=`\n### Idées\n\n`;v.idees.forEach(j=>s+=`- ${j.nom} : ${j.description}\n`);
     Object.entries(v.blocs||{}).forEach(([k,arr])=>{s+=`\n### ${k}\n\n`;arr.forEach(b=>{s+=`**${b.titre}**\n\n`;b.lignes.forEach(l=>s+=`- ${l}\n`);s+="\n"})})}
   return s;
@@ -402,7 +619,7 @@ async function openCfg(){
   const c=st.cfg;
   const r=await ask("Réglages",[
     {type:"html",h:`<p class="small">Tes données = 2 fichiers JSON dans ton dépôt GitHub privé (<code>data/etudes.json</code>, <code>data/vie.json</code>). Le jeton reste seulement sur cet appareil. Crée-le sur github.com → Settings → Developer settings → Fine-grained tokens, accès au seul dépôt « ${esc(c.repo||"carnets")} », permission Contents : Read and write.</p>`},
-    {k:"owner",l:"Compte GitHub",ph:"Bbxgmax"},{k:"repo",l:"Dépôt",ph:"carnets"},{k:"branch",l:"Branche",ph:"main"},{k:"token",l:"Jeton (fine-grained)",type:"password"},
+    {k:"owner",l:"Compte GitHub",ph:"ton pseudo"},{k:"repo",l:"Dépôt",ph:"carnets"},{k:"branch",l:"Branche",ph:"main"},{k:"token",l:"Jeton (fine-grained)",type:"password"},
     {k:"theme",l:"Thème",type:"select",o:[["","Auto"],["light","Clair"],["dark","Sombre"]]},
     {type:"html",h:`<div class="row" style="justify-content:flex-start"><button type="button" class="btn" id="bImp">Importer JSON</button><button type="button" class="btn" id="bExp">Exporter JSON</button><button type="button" class="btn" id="bMd">Exporter Markdown</button><button type="button" class="btn" id="bRaw">Éditer les données brutes</button></div>`}
   ],{...c,theme:localStorage.getItem("carnets.theme")||""},{ok:"Enregistrer et synchroniser"});
@@ -422,8 +639,25 @@ async function rawEdit(){
   const k=which.k;const r=await ask(FILES[k],[{k:"j",l:"JSON (vérifié avant d'enregistrer)",type:"textarea",cls:"raw"}],{j:JSON.stringify(st[k],null,1)});
   if(!r)return;try{st[k]=JSON.parse(r.j);touch(k);render();toast("Données enregistrées")}catch(e){toast("JSON invalide : "+e.message)}
 }
-$("fileIn").onchange=async e=>{for(const f of e.target.files){try{const j=JSON.parse(await f.text());const k=j.format?.startsWith("carnet-etudes")||j.annees?"l1":j.format?.startsWith("carnet-vie")||j.projets?"vie":null;if(!k){toast(f.name+" : format inconnu");continue}st[k]=j;st.dirty[k]=true;save();toast(f.name+" importé")}catch(err){toast(f.name+" : "+err.message)}}e.target.value="";render();dotUpd();sync(true)};
+$("fileIn").onchange=async e=>{for(const f of e.target.files){try{const j=JSON.parse(await f.text());const k=j.format?.startsWith("carnet-etudes")||j.annees?"l1":j.format?.startsWith("carnet-vie")||j.projets?"vie":null;if(!k){toast(f.name+" : format inconnu");continue}st[k]=j;rev[k]++;st.dirty[k]=true;save();toast(f.name+" importé")}catch(err){toast(f.name+" : "+err.message)}}e.target.value="";render();dotUpd();sync(true)};
 const applyTheme=()=>{const t=localStorage.getItem("carnets.theme");if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};
+
+/* ---------- Recherche ---------- */
+const plat=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function chercher(q){
+  const Q=plat(q).split(/\s+/).filter(Boolean),ok=(...t)=>{const x=plat(t.join(" "));return Q.every(w=>x.includes(w))},R=[],v=st.vie;if(!Q.length)return R;
+  years().forEach(a=>a.matieres.forEach(m=>m.notions.forEach(n=>{if(ok(n.t,n.err,n.src,m.nom,(n.recette||[]).join(" ")))R.push([n.t,`${m.nom}, ${SL[n.st||0].toLowerCase()}`,()=>{st.annee=a.id;go("etudes");voir("e1");rNotions();matO=m.id;matF="tous";$("matD").showModal();rMat();$("matD").querySelector(`[data-ed="${m.notions.indexOf(n)}"]`)?.scrollIntoView({block:"center"})}])})));
+  if(v){v.projets.forEach((p,i)=>{if(ok(p.nom,p.description,p.prochaine,p.domaine))R.push([p.nom,"Projet, "+(ST[p.etat]?.l||"").toLowerCase(),()=>{filt="tous";go("projets");const t=$("tiles").querySelector(`[data-e="${i}"]`)?.closest("details");if(t){t.open=true;t.scrollIntoView({block:"center"})}}])});
+    v.jalons.forEach(j=>{if(ok(j.date,j.texte))R.push([j.texte,"Jalon, "+j.date,()=>{moisO=moisDe(j);go("jalons");voir("j1");rJalons()}])});
+    v.idees.forEach(j=>{if(ok(j.nom,j.description))R.push([j.nom,"Idée",()=>{go("jalons");voir("j2")}])});
+    const ou={etudes:["etudes","e3"],methode:["etudes","e4"],profil:["etudes","e5"],muscu:["corps","c1"],piano:["corps","c2"]};
+    Object.entries(v.blocs||{}).forEach(([k,B])=>B.forEach(b=>{if(ou[k]&&ok(b.titre,b.lignes.join(" ")))R.push([b.titre,b.lignes.find(l=>ok(l))||b.lignes[0]||"",()=>{go(ou[k][0]);voir(ou[k][1])}])}))}
+  return R.slice(0,30);
+}
+$("srBtn").onclick=()=>{const D=$("srD");D.innerHTML='<div class="sh"><input id="srI" type="search" placeholder="Notion, projet, jalon…" aria-label="Rechercher" autocomplete="off"><button class="ib" data-x aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sb" id="srR"></div>';
+  D.querySelector("[data-x]").onclick=()=>D.close();
+  $("srI").oninput=()=>{const R=chercher($("srI").value);$("srR").innerHTML=R.length?R.map(([a,b],i)=>`<button class="sr" data-i="${i}">${esc(a)}<small>${esc(b)}</small></button>`).join(""):$("srI").value.trim()?'<p class="small">Rien trouvé.</p>':"";$("srR").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{D.addEventListener("close",()=>setTimeout(R[+b.dataset.i][2]),{once:true});D.close()})};
+  D.showModal();$("srI").focus()};
 
 /* ---------- Navigation et animations ---------- */
 const tabs=["accueil","etudes","projets","corps","jalons"];
@@ -433,7 +667,8 @@ let cur="accueil";
 function go(t){if(!tabs.includes(t))t="accueil";cur=t;document.querySelectorAll(".pn").forEach(p=>p.classList.toggle("on",p.id==t));document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==t));$("main").scrollTop=0;if(location.hash!="#"+t)history.replaceState(null,"","#"+t);if(t=="projets")rProjets();anim(t)}
 $("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};
 $("chips").onclick=e=>{const b=e.target.closest(".chip");if(b){filt=b.dataset.f;rProjets()}};
-document.querySelectorAll(".seg").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>{x.setAttribute("aria-pressed",x==b);$(x.dataset.s).classList.toggle("on",x==b)});anim(g.closest(".pn").id)});
+function voir(id){const b=document.querySelector(`[data-s="${id}"]`),g=b.closest(".seg");g.querySelectorAll("button").forEach(x=>{x.setAttribute("aria-pressed",x==b);$(x.dataset.s).classList.toggle("on",x==b)});anim(g.closest(".pn").id)}
+document.querySelectorAll(".seg").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(b)voir(b.dataset.s)});
 $("addP").onclick=()=>editProjet(-1);
 $("cfgBtn").onclick=openCfg;
 $("syncBtn").onclick=()=>sync(false);
